@@ -1,0 +1,80 @@
+name: OIT images
+
+# Builds the images OIT runs, from the oit branch, and publishes them to this
+# organisation's GitHub registry. Pull requests only build. Upstream's own
+# images are built by docker-hub.yml, which we leave as it is.
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - oit
+  pull_request:
+    branches:
+      - oit
+    paths:
+      - ".github/workflows/oit-images.yml"
+      - "Dockerfile"
+      - "docker/oit-frontend/**"
+
+permissions:
+  contents: read
+
+# Queued instead of cancelled: a push of images is never stopped halfway.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    permissions:
+      contents: read
+      packages: write
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - image: backend
+            file: ./Dockerfile
+            target: backend-production
+          - image: frontend
+            file: ./docker/oit-frontend/Dockerfile
+            target: frontend-production
+    env:
+      PUBLISH: ${{ github.event_name != 'pull_request' && github.ref == 'refs/heads/oit' }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6
+        with:
+          persist-credentials: false
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@4d04d5d9486b7bd6fa91e7baf45bbb4f8b9deedd # v4
+      - name: Docker meta
+        id: meta
+        uses: docker/metadata-action@030e881283bb7a6894de51c315a6bfe6a94e05cf # v6
+        with:
+          images: ghcr.io/${{ github.repository }}/${{ matrix.image }}
+          # Deployments pin the sha tag; "oit" only shows the latest build.
+          tags: |
+            type=ref,event=branch
+            type=sha,format=long
+      - name: Login to GHCR
+        if: env.PUBLISH == 'true'
+        uses: docker/login-action@4907a6ddec9925e35a0a9e82d7399ccc52663121 # v4
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - name: Build and push
+        uses: docker/build-push-action@bcafcacb16a39f128d818304e6c9c0c18556b85f # v7
+        with:
+          context: .
+          file: ${{ matrix.file }}
+          target: ${{ matrix.target }}
+          platforms: linux/amd64
+          build-args: |
+            DOCKER_USER=1001:127
+          push: ${{ env.PUBLISH }}
+          tags: ${{ steps.meta.outputs.tags }}
+          labels: ${{ steps.meta.outputs.labels }}
