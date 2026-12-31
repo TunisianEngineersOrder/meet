@@ -502,6 +502,8 @@ class Base(Configuration):
         "support": values.DictValue(
             {}, environ_name="FRONTEND_SUPPORT", environ_prefix=None
         ),
+        # OIT: the applications of the menu in the header, {identifier: address}
+        "oit_apps": values.DictValue({}, environ_name="OIT_APPS", environ_prefix=None),
         "silence_livekit_debug_logs": values.BooleanValue(
             False, environ_name="FRONTEND_SILENCE_LIVEKIT_DEBUG", environ_prefix=None
         ),
@@ -1953,6 +1955,14 @@ class Production(Base):
             ),
             "OPTIONS": {
                 "CLIENT_CLASS": "django_redis.client.DefaultClient",
+                # When True, a cache that does not answer counts as an empty one.
+                # Use it with a SESSION_ENGINE that also writes to the database:
+                # with the cache alone, everybody would be signed out.
+                "IGNORE_EXCEPTIONS": values.BooleanValue(
+                    False,
+                    environ_name="REDIS_IGNORE_EXCEPTIONS",
+                    environ_prefix=None,
+                ),
             },
         },
     }

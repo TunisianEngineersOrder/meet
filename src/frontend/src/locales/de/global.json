@@ -68,5 +68,10 @@
   "clipboardContent": {
     "url": "Um an der Videokonferenz teilzunehmen, folge diesem Link: {{roomUrl}}",
     "numberAndPin": "Um per Telefon teilzunehmen, wähle {{phoneNumber}} und gib diesen Code ein: {{pinCode}}"
+  },
+  "oitApps": {
+    "label": "Anwendungen",
+    "drive": "Dateien",
+    "meet": "Videoanrufe"
   }
 }

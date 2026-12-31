@@ -68,5 +68,10 @@
   "clipboardContent": {
     "url": "Para entrar na videoconferência, clique neste link: {{roomUrl}}",
     "numberAndPin": "Para entrar por telefone, ligue para {{phoneNumber}} e digite o código: {{pinCode}}"
+  },
+  "oitApps": {
+    "label": "Aplicações",
+    "drive": "Ficheiros",
+    "meet": "Videochamadas"
   }
 }

@@ -21,6 +21,8 @@ export interface ApiConfig {
     help_article_recording: string
     help_article_more_tools: string
   }
+  /** OIT: applications of the menu in the header, {identifier: address} */
+  oit_apps?: Record<string, string>
   feedback: {
     url: string
   }
