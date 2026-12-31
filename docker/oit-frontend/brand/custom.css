@@ -1,0 +1,62 @@
+/* OIT theme for Meet, loaded through FRONTEND_CUSTOM_CSS_URL=/custom.css.
+   Based on docs/examples/meet/custom.css: the semantic tokens and the whole
+   scales, because many components read a scale directly. */
+
+:root {
+  /* Semantic tokens */
+  --colors-primary: #243883;
+  --colors-primary-hover: #1c2c69;
+  --colors-primary-active: #172356;
+  --colors-primary-text: #ffffff;
+  --colors-primary-subtle: #e6e9f6;
+  --colors-primary-subtle-text: #1c2c69;
+  --colors-primary-warm: #9ac1df;
+
+  /* Raw palette scale: 800 is the brand shade */
+  --colors-primary-50: #f3f5fc;
+  --colors-primary-100: #e6e9f6;
+  --colors-primary-200: #d3d9ef;
+  --colors-primary-300: #b4bde2;
+  --colors-primary-400: #6f80c0;
+  --colors-primary-500: #4a5ca8;
+  --colors-primary-600: #2c428f;
+  --colors-primary-700: #1c2c69;
+  --colors-primary-800: #243883;
+  --colors-primary-900: #172356;
+  --colors-primary-950: #101a42;
+  /* Action buttons */
+  --colors-primary-action: #0e66a6;
+
+  /* Dark scale, inside a room: 50 is the darkest, 950 the lightest */
+  --colors-primary-dark-50: #111827;
+  --colors-primary-dark-75: #19233a;
+  --colors-primary-dark-100: #212f4d;
+  --colors-primary-dark-200: #2f4874;
+  --colors-primary-dark-300: #3a5f96;
+  --colors-primary-dark-400: #5d9ecd;
+  --colors-primary-dark-500: #8cc4ea;
+  --colors-primary-dark-600: #a3d0ee;
+  --colors-primary-dark-700: #badcf3;
+  --colors-primary-dark-800: #d1e8f7;
+  --colors-primary-dark-900: #e6f3fb;
+  --colors-primary-dark-950: #f6fbfe;
+  --colors-primary-dark-action: #c7e4f8;
+
+  --colors-focus-ring: #0e66a6;
+}
+
+/* Home page. The image ships a three-slide carousel whose texts speak of French
+   public agents and of transcription, which this server does not offer. Keep one
+   picture and drop the texts and arrows. Selectors hang on the carousel's ARIA
+   role because the class names are generated. */
+[aria-roledescription="carousel"] > div:first-child > :first-child,
+[aria-roledescription="carousel"] > div:first-child > :last-child,
+[aria-roledescription="carousel"] > div:last-child,
+[aria-roledescription="carousel"] > div:first-child > :nth-child(2) > :not(:first-child),
+[aria-roledescription="carousel"] > div:first-child > :nth-child(2) > :first-child > div {
+  display: none;
+}
+
+[aria-roledescription="carousel"] > div:first-child > :nth-child(2) > :first-child {
+  min-height: 0;
+}
