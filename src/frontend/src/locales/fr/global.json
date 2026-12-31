@@ -68,5 +68,10 @@
   "clipboardContent": {
     "url": "Pour participer à la visioconférence, cliquez sur ce lien : {{roomUrl}}",
     "numberAndPin": "Pour participer par téléphone, composez le {{phoneNumber}} et saisissez ce code : {{pinCode}}"
+  },
+  "oitApps": {
+    "label": "Applications",
+    "drive": "Fichiers",
+    "meet": "Visio"
   }
 }

@@ -88,6 +88,7 @@ production.
 | Variable | Required | Default | Description |
 |---|---|---|---|
 | `REDIS_URL`{#REDIS_URL} | No | `redis://redis:6379/1` | Full Redis URL used for the Django cache backend |
+| `REDIS_IGNORE_EXCEPTIONS`{#REDIS_IGNORE_EXCEPTIONS} | No | `False` | Treat a cache that does not answer as an empty one, instead of failing the request. Only with a `SESSION_ENGINE` that also writes to the database, such as `django.contrib.sessions.backends.cached_db`: with the cache alone, everybody would be signed out. The waiting room still needs the cache |
 | `SESSION_ENGINE`{#SESSION_ENGINE} | No | `django.contrib.sessions.backends.cache` | Django session storage backend |
 | `CELERY_ENABLED`{#CELERY_ENABLED} | No | `False` | Run async tasks on a Celery worker, which retries a failed email up to five times. Without it, file deletion and recording emails run inline with no retry, and nothing closes a connection-test room whose participant stays past the token TTL. |
 | `CELERY_BROKER_URL`{#CELERY_BROKER_URL} | No | `redis://redis:6379/0` | Redis URL of Celery's message broker |
@@ -325,6 +326,7 @@ The app title is set at build time, see [Build-time theming](../self-hosting/con
 | `FRONTEND_USE_FRENCH_GOV_FOOTER`{#FRONTEND_USE_FRENCH_GOV_FOOTER} | No | `False` | Show French government footer |
 | `FRONTEND_ANALYTICS`{#FRONTEND_ANALYTICS} | No | `{}` | Analytics configuration exposed to the frontend: the backend or provider, and its keys |
 | `FRONTEND_SUPPORT`{#FRONTEND_SUPPORT} | No | `{}` | Support settings for the frontend: `widget_script_url`, `widget_api_url` and `widget_channel` of the LaSuite support form, whose button shows only when all three are set, and the `help_article_recording`, `help_article_transcript` and `help_article_more_tools` links |
+| `OIT_APPS`{#OIT_APPS} | No | `{}` | Applications of the menu in the header, as `{"identifier": "address"}`. The identifiers `drive` and `meet` have a translated name, the others are shown as they are. No menu when there is no other application |
 | `FRONTEND_FEEDBACK`{#FRONTEND_FEEDBACK} | No | `{}` | Feedback form configuration exposed to the frontend |
 | `FRONTEND_MANIFEST_LINK`{#FRONTEND_MANIFEST_LINK} | No | -- | URL of the home page's **Learn more about** link, followed by the app name; unset, the link is hidden |
 | `FRONTEND_SILENCE_LIVEKIT_DEBUG`{#FRONTEND_SILENCE_LIVEKIT_DEBUG} | No | `False` | Suppress LiveKit debug logs |

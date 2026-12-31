@@ -49,3 +49,17 @@ def test_api_config_retrieve_encryption(settings, is_enabled):
 
     assert response.status_code == 200
     assert response.json()["encryption"] == {"is_enabled": is_enabled}
+
+
+def test_api_config_retrieve_oit_apps(settings):
+    """The applications of the menu reach the frontend, and there are none by default."""
+    assert APIClient().get("/api/v1.0/config/").json()["oit_apps"] == {}
+
+    settings.FRONTEND_CONFIGURATION = {
+        **settings.FRONTEND_CONFIGURATION,
+        "oit_apps": {"drive": "https://drive.example.org"},
+    }
+
+    assert APIClient().get("/api/v1.0/config/").json()["oit_apps"] == {
+        "drive": "https://drive.example.org"
+    }

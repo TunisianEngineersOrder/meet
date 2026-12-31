@@ -4,6 +4,7 @@ import { HStack, Stack } from '@/styled-system/jsx'
 import { useTranslation } from 'react-i18next'
 import { Button, Text } from '@/primitives'
 import { SettingsButton } from '@/features/settings'
+import { AppsMenu } from '@/features/oit/AppsMenu'
 import { SupportButton } from '@/features/support/components/SupportButton'
 import { useUser } from '@/features/auth/api/useUser'
 import { useMatchesRoute } from '@/navigation/useMatchesRoute'
@@ -205,6 +206,7 @@ export const Header = () => {
                   />
                 </Menu>
               )}
+              {!!user && <AppsMenu />}
               <SettingsButton />
             </Stack>
           </div>
